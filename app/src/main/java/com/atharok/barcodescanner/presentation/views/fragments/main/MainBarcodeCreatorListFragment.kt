@@ -40,7 +40,7 @@ import com.atharok.barcodescanner.presentation.views.activities.BarcodeFormCreat
 import com.atharok.barcodescanner.presentation.views.activities.BaseActivity
 
 /**
- * A simple [Fragment] subclass.
+ * QR code creator list — 1D barcode generation removed for the QR-focused fork.
  */
 class MainBarcodeCreatorListFragment : Fragment() {
 
@@ -60,12 +60,10 @@ class MainBarcodeCreatorListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Permet une animation fluide lorsqu'on ouvre les sous catégories de QR-Code
         viewBinding.fragmentMainCreateBarcodeListOuterView.layoutTransition?.setAnimateParentHierarchy(false)
         viewBinding.fragmentMainCreateBarcodeListOuterView.layoutTransition?.enableTransitionType(LayoutTransition.CHANGING)
 
         configureQrItemListView()
-        configureBarcodeItemListView()
     }
 
     override fun onAttach(context: Context) {
@@ -77,8 +75,6 @@ class MainBarcodeCreatorListFragment : Fragment() {
     }
 
     private fun configureQrItemListView(){
-
-        // ---- On génère un array des types de QR Code à partir de l'enumeration ----
         val qrCodeFormatDetails: List<BarcodeFormatDetails> = listOf(
             BarcodeFormatDetails.QR_TEXT,
             BarcodeFormatDetails.QR_AGENDA,
@@ -96,27 +92,6 @@ class MainBarcodeCreatorListFragment : Fragment() {
         configureItemListView(viewBinding.fragmentMainCreateBarcodeListQrLinearLayout, qrCodeFormatDetails)
     }
 
-    private fun configureBarcodeItemListView(){
-
-        // ---- On génère un array des types de QR Code à partir de l'enumeration ----
-        val barcodeFormatDetails: List<BarcodeFormatDetails> = listOf(
-            BarcodeFormatDetails.AZTEC,
-            BarcodeFormatDetails.DATA_MATRIX,
-            BarcodeFormatDetails.PDF_417,
-            BarcodeFormatDetails.EAN_13,
-            BarcodeFormatDetails.EAN_8,
-            BarcodeFormatDetails.UPC_A,
-            BarcodeFormatDetails.UPC_E,
-            BarcodeFormatDetails.CODE_128,
-            BarcodeFormatDetails.CODE_93,
-            BarcodeFormatDetails.CODE_39,
-            BarcodeFormatDetails.CODABAR,
-            BarcodeFormatDetails.ITF
-        )
-
-        configureItemListView(viewBinding.fragmentMainCreateBarcodeListBarcodeLinearLayout, barcodeFormatDetails)
-    }
-
     private fun configureItemListView(linearLayout: LinearLayout, barCodeTypeList: List<BarcodeFormatDetails>){
 
         val inflater = LayoutInflater.from(requireContext())
@@ -130,6 +105,7 @@ class MainBarcodeCreatorListFragment : Fragment() {
             itemViewBinding.root.setOnClickListener { _ ->
                 onClickItem(itemViewBinding.root, it)
             }
+            itemViewBinding.root.contentDescription = getString(it.stringResource)
 
             linearLayout.addView(itemViewBinding.root)
         }

@@ -1,1 +1,1 @@
-An open-source app that allows you to read and generate barcodes.
+Scan and generate QR codes — Wi‑Fi, contacts, URLs, and more.

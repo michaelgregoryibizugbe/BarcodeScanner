@@ -60,6 +60,7 @@ import com.atharok.barcodescanner.presentation.views.fragments.BaseFragment
 import com.atharok.barcodescanner.presentation.views.recyclerView.history.BarcodeHistoryItemAdapter
 import com.atharok.barcodescanner.presentation.views.recyclerView.history.BarcodeHistoryItemTouchHelperListener
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.zxing.BarcodeFormat
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.core.parameter.parametersOf
@@ -111,10 +112,15 @@ class MainBarcodeHistoryFragment : BaseFragment(), BarcodeHistoryItemAdapter.OnB
 
         databaseBarcodeViewModel.barcodeList.observe(viewLifecycleOwner) {
             barcodeItemsSelected.clear()
-            barcodes = it
-            adapter.updateData(it)
+            // QR-only fork: show QR history entries
+            val qrOnly = it.filter { barcode ->
+                runCatching { barcode.getBarcodeFormat() == BarcodeFormat.QR_CODE }
+                    .getOrDefault(false)
+            }
+            barcodes = qrOnly
+            adapter.updateData(qrOnly)
 
-            if (it.isEmpty()) {
+            if (qrOnly.isEmpty()) {
                 viewBinding.fragmentMainHistoryEmptyTextView.visibility = View.VISIBLE
                 viewBinding.fragmentMainHistoryRecyclerView.visibility = View.GONE
             } else {

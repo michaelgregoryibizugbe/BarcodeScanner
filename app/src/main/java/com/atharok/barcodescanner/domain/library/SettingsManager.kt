@@ -47,7 +47,7 @@ class SettingsManager(private val context: Context) {
     private val searchOnApiKey = context.getString(R.string.preferences_switch_scan_search_on_api_key)
     private val apiChooseKey = context.getString(R.string.preferences_remote_api_choose_key)
 
-    var useSearchOnApi = prefs.getBoolean(searchOnApiKey, true)
+    var useSearchOnApi = prefs.getBoolean(searchOnApiKey, false)
         private set
     var apiChoose = prefs.getString(apiChooseKey, context.getString(R.string.preferences_entry_value_food))
         private set
@@ -102,7 +102,7 @@ class SettingsManager(private val context: Context) {
 
     // Additional options
     private val displayBarcodeInResultsViewKey = context.getString(R.string.preferences_display_barcode_image_results_view_key)
-    var shouldDisplayBarcodeInResultsView = prefs.getBoolean(displayBarcodeInResultsViewKey, false)
+    var shouldDisplayBarcodeInResultsView = prefs.getBoolean(displayBarcodeInResultsViewKey, true)
         private set
 
     fun reload() {
@@ -110,7 +110,7 @@ class SettingsManager(private val context: Context) {
 
         color = prefs.getString(colorKey, getDefaultColorKey())
         theme = prefs.getString(themeKey, "system")
-        useSearchOnApi = prefs.getBoolean(searchOnApiKey, true)
+        useSearchOnApi = prefs.getBoolean(searchOnApiKey, false)
         apiChoose = prefs.getString(apiChooseKey, context.getString(R.string.preferences_entry_value_food))
         saveDuplicates = prefs.getBoolean(saveDuplicateKey, true)
         useVibrateScan = prefs.getBoolean(vibrateScanKey, false)
@@ -124,7 +124,7 @@ class SettingsManager(private val context: Context) {
         errorCorrectionLevelEntry = prefs.getString(errorCorrectionLevelKey, "low")
         shouldAddBarcodeGenerateToHistory = prefs.getBoolean(addBarcodeToHistoryGenerateKey, false)
         defaultSearchEngine = prefs.getString(searchEngineKey, "google")
-        shouldDisplayBarcodeInResultsView = prefs.getBoolean(displayBarcodeInResultsViewKey, false)
+        shouldDisplayBarcodeInResultsView = prefs.getBoolean(displayBarcodeInResultsViewKey, true)
     }
 
     fun getTheme(): Int {

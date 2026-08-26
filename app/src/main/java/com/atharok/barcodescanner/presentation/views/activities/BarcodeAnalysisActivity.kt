@@ -83,10 +83,8 @@ class BarcodeAnalysisActivity: BaseActivity() {
 
     private fun configureContentsView(barcode: Barcode) {
         changeToolbarText(barcode)
-        when {
-            barcode.is1DProductBarcodeFormat -> configureProductRemoteAPI(barcode)
-            else -> configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
-        }
+        // QR-only fork: skip product-database lookups (Open Food Facts, etc.)
+        configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
     }
 
     private fun configureProductRemoteAPI(barcode: Barcode) {
@@ -315,16 +313,8 @@ class BarcodeAnalysisActivity: BaseActivity() {
         )
 
         changeToolbarText(barcode)
-        when {
-            barcode.is1DProductBarcodeFormat -> {
-                if(settingsManager.useSearchOnApi) {
-                    fetchProductFromRemoteAPI(barcode)
-                } else {
-                    fetchProductFromRemoteAPI(barcode, RemoteAPI.NONE)
-                }
-            }
-            else -> configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
-        }
+        // QR-only fork: always show default analysis actions (copy, share, Wi‑Fi, contact, etc.)
+        configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
     }
 
     fun updateBarcodeName(barcode: Barcode, barcodeName: String) {

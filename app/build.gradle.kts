@@ -10,11 +10,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.atharok.barcodescanner"
+        applicationId = "com.codemike.qrscanner"
         minSdk = 23
         targetSdk = 36
-        versionCode = 52
-        versionName = "1.26.3"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

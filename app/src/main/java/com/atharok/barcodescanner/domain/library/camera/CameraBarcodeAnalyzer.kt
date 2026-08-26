@@ -45,7 +45,7 @@ class CameraBarcodeAnalyzer(
 
     private val reader = MultiFormatReader().apply {
         val map = mapOf(
-            DecodeHintType.POSSIBLE_FORMATS to BarcodeFormat.entries
+            DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE)
         )
         setHints(map)
     }

@@ -21,6 +21,7 @@
 package com.atharok.barcodescanner.domain.library
 
 import android.graphics.Bitmap
+import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.DecodeHintType
 import com.google.zxing.MultiFormatReader
@@ -32,12 +33,17 @@ import com.google.zxing.common.HybridBinarizer
 
 
 /**
- * Search for a barcode in an image (Bitmap).
+ * Search for a QR code in an image (Bitmap).
  */
 class BarcodeBitmapAnalyser {
 
     private val reader = MultiFormatReader().apply {
-        setHints(mapOf(DecodeHintType.TRY_HARDER to true))
+        setHints(
+            mapOf(
+                DecodeHintType.TRY_HARDER to true,
+                DecodeHintType.POSSIBLE_FORMATS to listOf(BarcodeFormat.QR_CODE)
+            )
+        )
     }
 
     fun detectBarcodeFromBitmap(bitmap: Bitmap): Result? {

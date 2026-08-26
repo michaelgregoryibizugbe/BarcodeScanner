@@ -129,10 +129,12 @@
         <item name="autoCompleteTextViewStyle">@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu</item>
     </style>
 
-    <!-- Material Button -->
+    <!-- Material Button — min 48dp touch target -->
     <style name="AppTheme.MaterialButton" parent="Widget.Material3.Button">
         <item name="android:textStyle">normal</item>
         <item name="android:textSize">@dimen/normal_text_size</item>
+        <item name="android:minHeight">@dimen/min_touch_target_size</item>
+        <item name="android:minWidth">@dimen/min_touch_target_size</item>
     </style>
 
     <!-- DialogTextButtonStyle -->

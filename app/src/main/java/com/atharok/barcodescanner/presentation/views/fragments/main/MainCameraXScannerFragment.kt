@@ -348,12 +348,8 @@ class MainCameraXScannerFragment : BaseFragment(), CameraBarcodeAnalyzer.Barcode
                     isProcessingBarcode = true
                     lastProcessingTime = currentTime
 
-                    // Check if this barcode type is allowed
-                    val allowedFormats = settingsManager.allowedBarcodeFormats
-                    val barcodeFormat = result.barcodeFormat?.name
-
-                    // If no formats are specified (empty set), all formats are allowed
-                    if (allowedFormats.isEmpty() || (barcodeFormat != null && allowedFormats.contains(barcodeFormat))) {
+                    // QR-only fork: analyzer already restricts to QR_CODE; accept only QR here too
+                    if (result.barcodeFormat == BarcodeFormat.QR_CODE) {
                         // Record scan time for rate limiting BEFORE stopping camera
                         if (settingsManager.isRateLimitEnabled) {
                             recordScanTime(result.text)
@@ -361,8 +357,7 @@ class MainCameraXScannerFragment : BaseFragment(), CameraBarcodeAnalyzer.Barcode
 
                         onSuccessfulScanFromCamera(result)
                     } else {
-                        // Barcode type is not whitelisted - show popup but don't save to history
-                        showNonWhitelistedBarcodePopup(result)
+                        isProcessingBarcode = false
                     }
                 }
             } catch (e: Exception) {

@@ -5,14 +5,18 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/card_generator_item_height"
     android:layout_margin="@dimen/small_margin"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
     app:cardCornerRadius="@dimen/card_generator_item_corner_radius"
     app:cardUseCompatPadding="false"
     android:transitionName="@string/animation_activity_transition">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/normal_margin">
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/medium_margin"
+        android:paddingVertical="@dimen/normal_margin">
 
         <ImageView
             android:id="@+id/template_item_barcode_creator_image_view"
@@ -22,7 +26,8 @@
             android:background="@drawable/circle"
             app:backgroundTint="?colorPrimary"
             app:tint="?colorOnPrimary"
-            android:contentDescription="@string/image_view_description_icon" />
+            android:importantForAccessibility="no"
+            android:contentDescription="@null" />
 
         <TextView
             android:id="@+id/template_item_barcode_creator_text_view"
@@ -30,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_toEndOf="@id/template_item_barcode_creator_image_view"
             android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/normal_margin"
+            android:layout_marginStart="@dimen/medium_margin"
             style="@style/AppTheme.TextView.Appearance.Title.Primary" />
 
     </RelativeLayout>

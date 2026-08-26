@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Barcode Scanner</string>
+    <string name="app_name">QR Scanner</string>
     <!-- Permission Denied -->
     <string name="camera_permission_denied">You have denied access to the camera.\nYou must authorize it to scan a barcode.</string>
     <!-- AlertDialog -->
