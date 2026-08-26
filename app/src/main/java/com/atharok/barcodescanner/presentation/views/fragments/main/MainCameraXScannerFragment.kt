@@ -375,55 +375,6 @@ class MainCameraXScannerFragment : BaseFragment(), CameraBarcodeAnalyzer.Barcode
         }
     }
 
-    private fun showNonWhitelistedBarcodePopup(result: Result) {
-        requireActivity().runOnUiThread {
-            stopBarcodeAnalyzer()
-
-            val barcodeFormat = result.barcodeFormat
-            val displayName = barcodeFormat?.getDisplayName(requireContext()) ?: "Unknown"
-            val iconResource = getBarcodeFormatIcon(barcodeFormat)
-
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(getString(R.string.non_whitelisted_barcode_title, displayName))
-                .setIcon(iconResource)
-                .setMessage(getString(R.string.non_whitelisted_barcode_message))
-                .setPositiveButton(R.string.allow_this_time) { dialog, _ ->
-                    dialog.dismiss()
-                    // Process the barcode as if it was whitelisted (one-time exception)
-                    onSuccessfulScanFromCamera(result)
-                    // Flag will be reset after processing completes
-                }
-                .setNegativeButton(R.string.go_back) { dialog, _ ->
-                    dialog.dismiss()
-                    isProcessingBarcode = false // Reset flag before resuming
-                    startBarcodeAnalyzer()
-                }
-                .setOnCancelListener {
-                    isProcessingBarcode = false // Reset flag before resuming
-                    startBarcodeAnalyzer()
-                }
-                .setCancelable(true) // Allow dismissing by tapping outside
-                .show()
-        }
-    }
-
-    private fun getBarcodeFormatIcon(format: BarcodeFormat?): Int {
-        return when {
-            format == null -> R.drawable.ic_bar_code_24
-            format.is1DProductBarcode() || format.is1DIndustrialBarcode() -> R.drawable.ic_bar_code_24
-            format.is2DBarcode() -> {
-                when(format) {
-                    BarcodeFormat.AZTEC -> R.drawable.ic_aztec_code_24
-                    BarcodeFormat.DATA_MATRIX -> R.drawable.ic_data_matrix_code_24
-                    BarcodeFormat.PDF_417 -> R.drawable.ic_pdf_417_code_24
-                    BarcodeFormat.QR_CODE -> R.drawable.baseline_qr_code_24
-                    else -> R.drawable.baseline_qr_code_24
-                }
-            }
-            else -> R.drawable.baseline_qr_code_24
-        }
-    }
-
     // Zoom
 
     private fun configureZoom() {
