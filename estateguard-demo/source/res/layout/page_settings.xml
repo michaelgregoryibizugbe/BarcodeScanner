@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="20dp">
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PROFILE"/>
+            <TextView
+                android:id="@+id/profileText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/textDark"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SECURITY"/>
+            <Switch
+                android:id="@+id/twofaSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Two-factor login (email OTP / biometric)"
+                android:textSize="14sp"
+                android:textColor="@color/textDark"/>
+            <Switch
+                android:id="@+id/notifSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Alarm \u0026 patrol notifications"
+                android:textSize="14sp"
+                android:textColor="@color/textDark"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ADMIN CONSOLE (PRODUCTION)"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Register guards \u0026 residents by email + 2FA\n• Assign patrol routes \u0026 generate checkpoint QR codes\n• Daily cloud archive of patrol geo-logs (CSV export)\n• Estate \u0026 shift management"
+                android:textColor="@color/textSoft"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/logoutButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="14dp"
+            android:text="Log out"/>
+    </LinearLayout>
+</ScrollView>

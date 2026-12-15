@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="20dp">
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SHIFT STATUS"/>
+            <TextView
+                android:id="@+id/shiftStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="On duty · Night patrol 22:00 – 06:00"
+                android:textColor="@color/okGreen"
+                android:textStyle="bold"
+                android:textSize="15sp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TODAY&apos;S PATROL PROGRESS"/>
+            <ProgressBar
+                android:id="@+id/patrolProgress"
+                style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="8"
+                android:progress="0"/>
+            <TextView
+                android:id="@+id/patrolText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 of 8 checkpoints scanned"
+                android:textColor="@color/textDark"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🚨 ALARMS"/>
+            <TextView
+                android:id="@+id/alarmsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No active alarms."
+                android:textColor="@color/textDark"
+                android:textSize="13sp"/>
+            <Button
+                android:id="@+id/ackAlarms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Acknowledge all alarms (guard)"/>
+            <Button
+                android:id="@+id/sosButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_danger"
+                android:text="🚨 SOS — ALERT THE GUARDS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/sosStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="@color/danger"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/CardTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HOW THIS DEMO WORKS"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sign in as a Guard to scan QR checkpoints along the patrol route (each scan is geo-tagged + timestamped). Sign in as a Resident to raise SOS alarms and chat. Data is stored on-device in this demo; the production build syncs patrol logs to the cloud daily."
+                android:textColor="@color/textSoft"
+                android:textSize="12sp"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="📷"
+        android:textSize="52sp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="QR Checkpoint Scanner"
+        android:textColor="@color/textDark"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginTop="12dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Point the camera at the QR code mounted at each patrol checkpoint. The app snapshots it and logs GPS position + timestamp automatically.\n\nDemo build: scanning is simulated; camera photo attach is real."
+        android:textColor="@color/textSoft"
+        android:textSize="13sp"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/scanButton"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:layout_marginTop="24dp"
+        android:text="SCAN NEXT QR CHECKPOINT"
+        android:textStyle="bold"/>
+
+    <Button
+        android:id="@+id/photoButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="📷 Attach photo of checkpoint"/>
+
+    <TextView
+        android:id="@+id/scanResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/card"
+        android:padding="16dp"
+        android:text="No scan yet.\nRoute: Night Patrol A — 8 checkpoints."
+        android:textColor="@color/textDark"
+        android:textSize="13sp"/>
+</LinearLayout>
